@@ -40,7 +40,7 @@ const Home: NextPage = () => {
         />
         {displayModal &&
         <AddProductModal
-          closeModal={() => {console.log("clicked to close"); setDisplayModal(false)}}
+          closeModal={() => {setDisplayModal(false)}}
         />
         }
       </Box>
