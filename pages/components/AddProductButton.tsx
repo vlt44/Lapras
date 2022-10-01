@@ -1,11 +1,16 @@
 import React from 'react';
 import Button from '@mui/material/Button';
 
-function AddProductButton() {
-   
+type AddProductButtonProps ={
+    handleClick: () => void
+}
+
+function AddProductButton(props: AddProductButtonProps) {
+     
     return (
         <Button 
-        variant="contained"
+            variant="contained"
+            onClick={props.handleClick}
         >
           Add Product
         </Button>

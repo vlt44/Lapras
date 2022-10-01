@@ -1,4 +1,4 @@
-import * as React from 'react';
+import React, {useState} from 'react';
 import type { NextPage } from 'next';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
@@ -7,6 +7,8 @@ import AddProductButton from './components/AddProductButton';
 import ProductTable from '../pages/components/ProductTable';
 
 const Home: NextPage = () => {
+  const [displayModal, setDisplayModal] = useState<boolean>(false)
+
   return (
     <Container maxWidth="lg">
       <Box
@@ -32,7 +34,9 @@ const Home: NextPage = () => {
           marginTop: "10px"
         }}
       >
-        <AddProductButton/>
+        <AddProductButton
+          handleClick={() => {console.log('Button Clicked')}}
+        />
       </Box>
       
     </Container>
