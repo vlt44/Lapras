@@ -5,7 +5,11 @@ import Modal from '@mui/material/Modal';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 
-function AddProductModal() {
+type AddProductProps ={
+    closeModal: (event: React.MouseEvent<HTMLButtonElement>) => void
+}
+
+function AddProductModal(props: AddProductProps) {
     const modalStyle = {
         display: 'block',
         position: 'absolute'
@@ -42,13 +46,11 @@ function AddProductModal() {
         marginRight: 'inherit'
       }
 
-      const handleClose = () => {console.log("Close Modal")}
-     
     return (
         <Modal
             sx={modalStyle}
             open={true}
-            onClose={handleClose}
+            onClose={props.closeModal}
             aria-labelledby="modal-modal-title"
             aria-describedby="modal-modal-description"
         >
@@ -73,6 +75,7 @@ function AddProductModal() {
                         id="cancelBtn" 
                         variant="contained"
                         sx={cancelBtnStyle}
+                        onClick={props.closeModal}
                     >
                         Cancel
                     </Button>

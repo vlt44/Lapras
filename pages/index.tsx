@@ -39,11 +39,11 @@ const Home: NextPage = () => {
           handleClick={() => {setDisplayModal(true)}}
         />
         {displayModal &&
-        <AddProductModal/>
+        <AddProductModal
+          closeModal={() => {console.log("clicked to close"); setDisplayModal(false)}}
+        />
         }
-        
       </Box>
-      
     </Container>
   );
 };
