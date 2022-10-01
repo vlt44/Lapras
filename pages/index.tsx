@@ -35,7 +35,7 @@ const Home: NextPage = () => {
         }}
       >
         <AddProductButton
-          handleClick={() => {console.log('Button Clicked')}}
+          handleClick={(event) => {console.log('Button Clicked', event)}}
         />
       </Box>
       

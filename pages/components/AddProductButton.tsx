@@ -2,7 +2,7 @@ import React from 'react';
 import Button from '@mui/material/Button';
 
 type AddProductButtonProps ={
-    handleClick: () => void
+    handleClick: (event: React.MouseEvent<HTMLButtonElement>) => void
 }
 
 function AddProductButton(props: AddProductButtonProps) {
