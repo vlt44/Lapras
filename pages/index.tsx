@@ -36,9 +36,12 @@ const Home: NextPage = () => {
         }}
       >
         <AddProductButton
-          handleClick={(event) => {console.log('Button Clicked', event)}}
+          handleClick={() => {setDisplayModal(true)}}
         />
+        {displayModal &&
         <AddProductModal/>
+        }
+        
       </Box>
       
     </Container>
