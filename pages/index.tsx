@@ -3,6 +3,7 @@ import type { NextPage } from 'next';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
+import ProductTable from '../pages/components/ProductTable';
 
 const Home: NextPage = () => {
   return (
@@ -20,6 +21,8 @@ const Home: NextPage = () => {
           Lapras
         </Typography>
       </Box>
+
+      <ProductTable/>
     </Container>
   );
 };
