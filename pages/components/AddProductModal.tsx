@@ -1,6 +1,7 @@
 import React from 'react';
 import Box from '@mui/material/Box';
 import Modal from '@mui/material/Modal';
+import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 
 function AddProductModal() {
@@ -26,12 +27,17 @@ function AddProductModal() {
             aria-describedby="modal-modal-description"
         >
             <Box sx={style}>
-            <Typography id="modal-modal-title" variant="h6" component="h2">
-                Create New Product
-            </Typography>
-            <Typography id="modal-modal-description" sx={{ mt: 1 }}>
-                Fields
-            </Typography>
+                <Typography id="modal-modal-title" variant="h6" component="h2">
+                    Create New Product
+                </Typography>
+                <TextField
+                    sx={{ mt: 2 }}
+                    label="Name"
+                />
+                <TextField
+                    sx={{ mt: 2 }}
+                    label="Description"
+                />
             </Box>
         </Modal>
     );
