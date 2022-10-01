@@ -3,6 +3,7 @@ import type { NextPage } from 'next';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
+import AddProductButton from './components/AddProductButton';
 import ProductTable from '../pages/components/ProductTable';
 
 const Home: NextPage = () => {
@@ -23,6 +24,7 @@ const Home: NextPage = () => {
       </Box>
 
       <ProductTable/>
+      <AddProductButton/>
     </Container>
   );
 };
