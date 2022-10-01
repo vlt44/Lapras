@@ -24,7 +24,17 @@ const Home: NextPage = () => {
       </Box>
 
       <ProductTable/>
-      <AddProductButton/>
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'end',
+          marginTop: "10px"
+        }}
+      >
+        <AddProductButton/>
+      </Box>
+      
     </Container>
   );
 };
