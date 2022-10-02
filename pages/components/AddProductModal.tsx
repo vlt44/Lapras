@@ -16,6 +16,7 @@ function AddProductModal(props: AddProductProps) {
     const saveProduct = async () => {
         const response = await fetch('/api/products', {
             method: 'POST',
+            headers: new Headers({'content-type': 'application/json'}),
             body: JSON.stringify({
                 description: descriptionInput,
                 name: nameInput
