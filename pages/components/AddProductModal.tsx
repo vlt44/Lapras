@@ -1,15 +1,33 @@
-import React from 'react';
+import React, {useState} from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Modal from '@mui/material/Modal';
-import TextField from '@mui/material/TextField';
+import Input from '@mui/material/Input';
 import Typography from '@mui/material/Typography';
 
-type AddProductProps ={
-    closeModal: (event: React.MouseEvent<HTMLButtonElement>) => void
+type AddProductProps = {
+    closeModal: (event: React.MouseEvent<HTMLButtonElement>) => void,
 }
 
 function AddProductModal(props: AddProductProps) {
+    const [nameInput, setNameInput] = useState('');
+    const [descriptionInput, setDescriptionInput] = useState('');
+
+    const saveProduct = async () => {
+        const response = await fetch('/api/products', {
+            method: 'POST',
+            body: JSON.stringify({
+                description: descriptionInput,
+                name: nameInput
+            })
+        });
+    };
+
+    const handleSave = async () => {
+        saveProduct()
+    }
+
+    //Styling
     const modalStyle = {
         display: 'block',
         position: 'absolute'
@@ -39,7 +57,7 @@ function AddProductModal(props: AddProductProps) {
       const modalFieldsStyle = {
         display: 'flex',
         flexDirection: 'column',
-        marginTop: '10px'
+        marginTop: '10px',
       };
 
       const cancelBtnStyle = {
@@ -59,15 +77,21 @@ function AddProductModal(props: AddProductProps) {
                     Create New Product
                 </Typography>
                 <div>
-                    <TextField
+                    <Input
                         sx={modalFieldsStyle}
-                        label="Name"
+                        type="text"
+                        placeholder="Name"
+                        value={nameInput}
+                        onChange={(event) => setNameInput(event.target.value)}
                     />
                 </div>
                 <div>
-                    <TextField
+                    <Input
                         sx={modalFieldsStyle}
-                        label="Description"
+                        type="text"
+                        placeholder="Description"
+                        value={descriptionInput}
+                        onChange={(event) => setDescriptionInput(event.target.value)}
                     />
                 </div>
                 <div style={modalBtnsStyle}>
@@ -81,6 +105,7 @@ function AddProductModal(props: AddProductProps) {
                     </Button>
                     <Button 
                         variant="contained"
+                        onClick={() => handleSave()}
                     >
                         Save
                     </Button>
