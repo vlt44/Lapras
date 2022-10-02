@@ -4,6 +4,7 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import AddProductButton from './components/AddProductButton';
+import AddProductModal from './components/AddProductModal';
 import ProductTable from '../pages/components/ProductTable';
 
 const Home: NextPage = () => {
@@ -35,10 +36,14 @@ const Home: NextPage = () => {
         }}
       >
         <AddProductButton
-          handleClick={(event) => {console.log('Button Clicked', event)}}
+          handleClick={() => {setDisplayModal(true)}}
         />
+        {displayModal &&
+        <AddProductModal
+          closeModal={() => {setDisplayModal(false)}}
+        />
+        }
       </Box>
-      
     </Container>
   );
 };
