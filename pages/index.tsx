@@ -5,22 +5,17 @@ import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import AddProductButton from './components/AddProductButton';
 import AddProductModal from './components/AddProductModal';
-import ProductTable from '../pages/components/ProductTable';
+import ProductTable, { ProductTypes } from '../pages/components/ProductTable';
+import {headerBoxStyle, tableBoxStyle} from './index.css';
 
 const Home: NextPage = () => {
   const [displayModal, setDisplayModal] = useState<boolean>(false);
-  const [productList, setProductList] = useState([]);
+  const [productList, setProductList] = useState<ProductTypes[]>([]);
 
   return (
     <Container maxWidth="lg">
       <Box
-        sx={{
-          my: 4,
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          alignItems: 'center',
-        }}
+        sx={headerBoxStyle}
       >
         <Typography variant="h4" component="h1" gutterBottom>
           Lapras
@@ -32,12 +27,7 @@ const Home: NextPage = () => {
         productList={productList}
       />
       <Box
-        sx={{
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'end',
-          marginTop: "10px"
-        }}
+        sx={tableBoxStyle}
       >
         <AddProductButton
           handleClick={() => {setDisplayModal(true)}}
@@ -46,6 +36,7 @@ const Home: NextPage = () => {
         <AddProductModal
           closeModal={() => {setDisplayModal(false)}}
           setProductList={setProductList}
+          productList={productList}
         />
         }
       </Box>

@@ -6,8 +6,9 @@ import TableCell from '@mui/material/TableCell';
 import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
+import {tableStyle, tableRowStyle, tableCellStyle} from './productTable.css';
 
-export type ProductTypes = {
+export interface ProductTypes {
   id: number;
   name: string;
   description: string;
@@ -15,7 +16,7 @@ export type ProductTypes = {
 
 type AddProductProps = {
   productList: ProductTypes[], 
-  setProductList: React.Dispatch<React.SetStateAction<never[]>>
+  setProductList: React.Dispatch<React.SetStateAction<ProductTypes[]>>
 }
 
 function ProductTable(props: AddProductProps) {
@@ -32,23 +33,23 @@ function ProductTable(props: AddProductProps) {
 
   return (
       <TableContainer component={Paper}>
-      <Table sx={{ minWidth: 650 }} aria-label="simple table">
+      <Table sx={tableStyle} aria-label="simple table">
         <TableHead>
           <TableRow>
-            <TableCell align="center">Product ID</TableCell>
-            <TableCell align="center">Name</TableCell>
-            <TableCell align="center">Description</TableCell>
+            <TableCell sx={tableCellStyle}>Product ID</TableCell>
+            <TableCell sx={tableCellStyle}>Name</TableCell>
+            <TableCell sx={tableCellStyle}>Description</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
           {props.productList.length && props.productList.map((product: ProductTypes) => (
             <TableRow
               key={product.id}
-              sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
+              sx={tableRowStyle}
             >
-              <TableCell align="center">{product.id}</TableCell>
-              <TableCell align="center">{product.name}</TableCell>
-              <TableCell align="center">{product.description}</TableCell>
+              <TableCell sx={tableCellStyle}>{product.id}</TableCell>
+              <TableCell sx={tableCellStyle}>{product.name}</TableCell>
+              <TableCell sx={tableCellStyle}>{product.description}</TableCell>
             </TableRow>
            ))}
         </TableBody>

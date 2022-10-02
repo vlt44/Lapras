@@ -4,10 +4,13 @@ import Button from '@mui/material/Button';
 import Modal from '@mui/material/Modal';
 import Input from '@mui/material/Input';
 import Typography from '@mui/material/Typography';
+import ProductTypes from './ProductTable';
+import {modalStyle, modalBoxStyle, modalFieldsStyle, modalBtnsStyle, cancelBtnStyle} from './addProductModal.css'
 
 type AddProductModalProps = {
     closeModal: (event: React.MouseEvent<HTMLButtonElement>) => void,
-    setProductList: React.Dispatch<React.SetStateAction<never[]>>
+    setProductList: React.Dispatch<React.SetStateAction<[]>>,
+    productList: typeof ProductTypes[]
 }
 
 function AddProductModal(props: AddProductModalProps) {
@@ -23,46 +26,7 @@ function AddProductModal(props: AddProductModalProps) {
                 name: nameInput
             })
         });
-
-        props.setProductList
     };
-
-    //Styling
-    const modalStyle = {
-        display: 'block',
-        position: 'absolute'
-    }
-    const modalBoxStyle = {
-        display: 'flex',
-        position: 'absolute',
-        flexDirection: 'column',
-        top: '50%',
-        left: '50%',
-        transform: 'translate(-50%, -50%)',
-        width: 600,
-        bgcolor: 'background.paper',
-        border: '5px solid #556cd6',
-        boxShadow: 24,
-        p: 4,
-      };
-
-      const modalBtnsStyle = {
-        display: 'flex',
-        justifyContent: 'end',
-        marginTop: '10px',
-        alignSelf: 'flex-end',
-        marginRight: '2px'
-      };
-
-      const modalFieldsStyle = {
-        display: 'flex',
-        flexDirection: 'column',
-        marginTop: '10px',
-      };
-
-      const cancelBtnStyle = {
-        marginRight: 'inherit'
-      }
 
     return (
         <Modal
