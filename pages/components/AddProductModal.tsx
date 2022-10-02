@@ -5,11 +5,12 @@ import Modal from '@mui/material/Modal';
 import Input from '@mui/material/Input';
 import Typography from '@mui/material/Typography';
 
-type AddProductProps = {
+type AddProductModalProps = {
     closeModal: (event: React.MouseEvent<HTMLButtonElement>) => void,
+    setProductList: React.Dispatch<React.SetStateAction<never[]>>
 }
 
-function AddProductModal(props: AddProductProps) {
+function AddProductModal(props: AddProductModalProps) {
     const [nameInput, setNameInput] = useState('');
     const [descriptionInput, setDescriptionInput] = useState('');
 
@@ -22,11 +23,9 @@ function AddProductModal(props: AddProductProps) {
                 name: nameInput
             })
         });
-    };
 
-    const handleSave = async () => {
-        saveProduct()
-    }
+        props.setProductList
+    };
 
     //Styling
     const modalStyle = {
@@ -106,7 +105,7 @@ function AddProductModal(props: AddProductProps) {
                     </Button>
                     <Button 
                         variant="contained"
-                        onClick={() => handleSave()}
+                        onClick={() => saveProduct()}
                     >
                         Save
                     </Button>

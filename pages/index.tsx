@@ -8,7 +8,8 @@ import AddProductModal from './components/AddProductModal';
 import ProductTable from '../pages/components/ProductTable';
 
 const Home: NextPage = () => {
-  const [displayModal, setDisplayModal] = useState<boolean>(false)
+  const [displayModal, setDisplayModal] = useState<boolean>(false);
+  const [productList, setProductList] = useState([]);
 
   return (
     <Container maxWidth="lg">
@@ -26,7 +27,10 @@ const Home: NextPage = () => {
         </Typography>
       </Box>
 
-      <ProductTable/>
+      <ProductTable
+        setProductList={setProductList}
+        productList={productList}
+      />
       <Box
         sx={{
           display: 'flex',
@@ -41,6 +45,7 @@ const Home: NextPage = () => {
         {displayModal &&
         <AddProductModal
           closeModal={() => {setDisplayModal(false)}}
+          setProductList={setProductList}
         />
         }
       </Box>

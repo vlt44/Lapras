@@ -13,13 +13,17 @@ export type ProductTypes = {
   description: string;
 };
 
-function ProductTable() {
-  const [productList, setProductList] = useState([]);
+type AddProductProps = {
+  productList: ProductTypes[], 
+  setProductList: React.Dispatch<React.SetStateAction<never[]>>
+}
+
+function ProductTable(props: AddProductProps) {
 
   const fetchProducts = async () => {
       const response = await fetch('/api/products');
       const data = await response.json();
-      setProductList(data);      
+      props.setProductList(data);      
   };
 
   useEffect(() => {
@@ -37,7 +41,7 @@ function ProductTable() {
           </TableRow>
         </TableHead>
         <TableBody>
-          {productList.map((product: ProductTypes) => (
+          {props.productList.length && props.productList.map((product: ProductTypes) => (
             <TableRow
               key={product.id}
               sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
