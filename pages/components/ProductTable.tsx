@@ -29,7 +29,7 @@ function ProductTable(props: AddProductProps) {
 
   useEffect(() => {
     fetchProducts();
-  }, [])
+  },)
 
   return (
       <TableContainer component={Paper}>
