@@ -25,8 +25,6 @@ function AddProductModal(props: AddProductModalProps) {
                 description: descriptionInput,
                 name: nameInput
             })
-
-            
         });
 
         if (response.status === 201) {
