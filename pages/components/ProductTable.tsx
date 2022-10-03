@@ -24,7 +24,7 @@ function ProductTable(props: AddProductProps) {
   const fetchProducts = async () => {
       const response = await fetch('/api/products');
       const data = await response.json();
-      props.setProductList(data);      
+      props.setProductList(data as any);      
   };
 
   useEffect(() => {
