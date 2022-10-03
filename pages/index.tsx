@@ -5,12 +5,12 @@ import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import AddProductButton from './components/AddProductButton';
 import AddProductModal from './components/AddProductModal';
-import ProductTable, { ProductTypes } from '../pages/components/ProductTable';
+import ProductTable, {ProductTypes} from '../pages/components/ProductTable';
 import {headerBoxStyle, tableBoxStyle} from './index.css';
 
 const Home: NextPage = () => {
   const [displayModal, setDisplayModal] = useState<boolean>(false);
-  const [productList, setProductList] = useState<ProductTypes[]>([]);
+  const [productList, setProductList] = useState<any>([]);
 
   return (
     <Container maxWidth="lg">

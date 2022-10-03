@@ -8,7 +8,7 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import {tableStyle, tableRowStyle, tableCellStyle} from './productTable.css';
 
-export interface ProductTypes {
+export type ProductTypes = {
   id: number;
   name: string;
   description: string;
@@ -29,7 +29,7 @@ function ProductTable(props: AddProductProps) {
 
   useEffect(() => {
     fetchProducts();
-  },)
+  },[])
 
   return (
       <TableContainer component={Paper}>

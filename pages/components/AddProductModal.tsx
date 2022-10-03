@@ -26,6 +26,21 @@ function AddProductModal(props: AddProductModalProps) {
                 name: nameInput
             })
         });
+
+        if (response.status === 201) {
+            const newId = props.productList.length - 1 + 1
+
+            const newEntry = {
+                id: newId,
+                name: nameInput,
+                description: descriptionInput
+            }
+            const newProductList = [...props.productList, newEntry];
+            props.setProductList(newProductList as any)
+        }
+
+        let e;
+        props.closeModal(e as unknown as React.MouseEvent<HTMLButtonElement, MouseEvent>);
     };
 
     return (
